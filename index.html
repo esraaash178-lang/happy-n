@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — My Fav Person</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- شاشة الباسورد -->
+  <section id="lock-screen" class="screen active">
+    <div class="card lock-card">
+      <div class="heart-mask">
+        <img id="lock-photo" src="3bod esraa/1.jpg" alt="Heart photo" />
+      </div>
+      <h1>اكتب الرقم السري</h1>
+      <p class="hint">Happy New Year 2027♥️</p>
+      <div class="pin-row">
+        <input id="pin-input" type="password" maxlength="6" placeholder="password" autocomplete="off" />
+        <button id="unlock-btn" type="button">Enret</button>
+      </div>
+      <p id="pin-error" class="error-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- التطبيق الرئيسي -->
+  <main id="app-screen" class="screen">
+    <header class="topbar">
+      <span class="brand">my fav person</span>
+      <div class="actions">
+        <button id="replay-story-btn" type="button" class="ghost-btn">story</button>
+      </div>
+    </header>
+
+    <!-- صفحة الرسالة -->
+    <section id="letter-view" class="paper-section">
+      <div class="frost-edge"></div>
+      <article class="paper-card">
+        <h2>إلى أغلى شخص</h2>
+        <p id="letter-text"></p>
+        <button id="go-tree-btn" type="button" class="primary-btn">افتح شجرة الذكريات</button>
+      </article>
+    </section>
+
+    <!-- شجرة الكريسماس التفاعلية -->
+    <section class="tree-section">
+      <h2>شجرة الذكريات</h2>
+      <p class="sub">اضغط على أي زينة من الصندوق لتعليقها وفتح الصورة</p>
+
+      <div class="tree-stage">
+        <div id="tree-canvas" class="tree-area">
+          <div class="tree-star">★</div>
+          <div class="tree-cone cone-1"></div>
+          <div class="tree-cone cone-2"></div>
+          <div class="tree-cone cone-3"></div>
+          <div class="tree-trunk"></div>
+        </div>
+
+        <aside class="gift-box">
+          <h3>صندوق الزينة</h3>
+          <div id="ornaments-tray" class="ornaments-tray"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- معرض الذكريات -->
+    <section class="gallery-section">
+      <h2>معرض الذكريات</h2>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- العداد المباشر والتواريخ -->
+    <section class="meta-grid">
+      <div class="panel">
+        <h3>العد التنازلي لـ 2027</h3>
+        <div id="countdown" class="countdown"></div>
+      </div>
+      <div class="panel">
+        <h3>تواريخ مش هنساها</h3>
+        <ul id="dates-list" class="dates-list"></ul>
+      </div>
+    </section>
+
+    <section id="coupon-vault-section" class="vault-section">
+  <h3 class="vault-title">جاوب صح عشان يفتح</h3>
+  <div id="coupon-vault-grid" class="vault-grid"></div>
+</section>
+
+    <!-- كروت الهدايا المعلقة -->
+    <section class="coupons-section">
+      <h2>كروت هدايا معلقة</h2>
+      <div id="coupons-grid" class="coupons-grid"></div>
+    </section>
+  </main>
+  
+
+  <div id="polaroid-modal" class="modal hidden" role="dialog">
+  <div class="polaroid">
+    <button id="close-modal" type="button" class="close-btn">×</button>
+    <img id="modal-img" src="" alt="" />
+    <video id="modal-video" controls playsinline preload="metadata" style="display: none; width: 100%; border-radius: 8px;"></video>
+    <p id="modal-date" class="polaroid-date"></p>
+    <p id="modal-caption" class="polaroid-caption"></p>
+  </div>
+</div>
+
+
+  <!-- ضع رابط ملف صوتي MP3 هنا إذا رغبت -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
